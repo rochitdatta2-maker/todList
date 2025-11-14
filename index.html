@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" class="logo" aria-hidden="true"><path d="M3 12a9 9 0 1018 0A9 9 0 003 12zm9-5a5 5 0 11-5 5 5 5 0 015-5z"/></svg>
+        <h1>To-Do Modern</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-wrapper">
+          <input id="searchInput" placeholder="Search tasks..." />
+          <button id="clearSearch" title="Clear search">✕</button>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme">🌗</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left-panel">
+        <form id="todoForm" class="todo-form" autocomplete="off">
+          <input id="todoTitle" required maxlength="80" placeholder="Add a new task (e.g. Finish project)"/>
+          <textarea id="todoDesc" placeholder="Description (optional)"></textarea>
+          <div class="form-row">
+            <input id="todoDue" type="date" />
+            <select id="todoPriority">
+              <option value="low">Low Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+            <button type="submit" class="btn primary">Add Task</button>
+          </div>
+        </form>
+
+        <div class="filters">
+          <div class="filter-row">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="high">High</button>
+          </div>
+          <div class="list-stats">
+            <div id="progressBar" class="progress">
+              <div id="progressFill" class="progress-fill" style="width:0%"></div>
+            </div>
+            <div class="stats-text"><span id="pendingCount">0</span> pending • <span id="completedCount">0</span> done</div>
+            <button id="clearCompleted" class="btn small">Clear Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="modal-card">
+        <h3 id="editTitle">Edit Task</h3>
+        <form id="editForm" autocomplete="off">
+          <input id="editTitleInput" maxlength="80" required />
+          <textarea id="editDescInput"></textarea>
+          <div class="form-row">
+            <input id="editDueInput" type="date" />
+            <select id="editPriorityInput">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button class="btn primary" type="submit">Save</button>
+            <button type="button" id="editCancel" class="btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <div>Made with ❤️ • LocalStorage</div>
+      <div class="version">v1.0</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
